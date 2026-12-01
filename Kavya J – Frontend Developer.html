@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kavya J – Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f1e6;--ink:#1d1409;--card:#fff;--dark:#1d1409;--dink:#f4f1e6;--or:#f5a00f;--mut:#6b5f4d;--line:#e3dcc8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15100a;--ink:#f4f1e6;--card:#221a10;--dark:#0b0805;--dink:#f4f1e6;--mut:#b3a78f;--line:#352b1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15100a;--ink:#f4f1e6;--card:#221a10;--dark:#0b0805;--dink:#f4f1e6;--mut:#b3a78f;--line:#352b1b;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.or{color:var(--or)}
+/* nav */
+nav{position:sticky;top:10px;z-index:20;margin:10px auto 0;max-width:1080px;padding:0 20px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--dark);color:var(--dink);border-radius:999px;padding:8px 8px 8px 10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--or);color:#1d1409;display:grid;place-items:center;font-style:normal;font-weight:800}
+.links{display:flex;gap:4px}
+.links a{padding:6px 14px;border-radius:999px;font-size:15px}
+.links a:hover{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;font-weight:600;border:2px solid var(--ink);background:var(--card);color:var(--ink)}
+.btn.o{background:var(--or);color:#1d1409;border-color:#1d1409}
+.btn.sm{padding:8px 18px;background:var(--dink);color:#1d1409;border-color:transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+@media(max-width:760px){.links{display:none}}
+/* hero */
+.hero{padding:44px 0 64px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+.tag b{width:10px;height:10px;border-radius:50%;background:var(--or)}
+h1{font-size:clamp(42px,7vw,80px);line-height:1.02;margin:20px 0 16px;font-weight:700;letter-spacing:-.03em}
+.lead{color:var(--mut);font-size:19px;max-width:46ch;margin:0 0 20px}
+.chip{background:var(--dark);color:var(--dink);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:500}
+.chip.w{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pills,.cta{display:flex;flex-wrap:wrap;gap:10px}
+.pills{margin-bottom:26px}
+.stats{display:flex;gap:32px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:34px;line-height:1;font-weight:700}
+.stats span{color:var(--mut);font-size:14px}
+.art{position:relative;justify-self:center;width:min(100%,340px)}
+.arch{position:relative;aspect-ratio:3/4;background:var(--or);border-radius:999px 999px 28px 28px;display:grid;place-items:center;overflow:hidden}
+.arch span{font-size:clamp(140px,22vw,210px);font-weight:800;color:#1d1409;line-height:1;margin-top:8%}
+.arch::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-20%;height:32%;background:#1d1409;border-radius:50% 50% 0 0}
+.badge{position:absolute;right:-14px;top:22px;width:92px;height:92px;z-index:2;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fl{position:absolute;z-index:2;background:var(--dark);color:var(--dink);padding:8px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.fl.a{left:-22px;bottom:96px}
+.fl.b{right:-14px;bottom:44px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px;text-align:center}.lead{margin-inline:auto}.pills,.cta,.stats{justify-content:center}.art{width:min(72%,280px)}.fl.a{left:-10px}.fl.b,.badge{right:-10px}}
+/* marquee */
+.mq{background:var(--dark);color:var(--dink);overflow:hidden;white-space:nowrap;padding:14px 0;border-top:3px solid var(--or)}
+.mq div{display:inline-flex;gap:28px;animation:mq 26s linear infinite;padding-right:28px}
+.mq span{font-size:24px;font-weight:600;display:inline-flex;align-items:center;gap:28px}
+.mq span::after{content:"✦";color:var(--or)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:80px 0}
+.k{display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:15px;margin-bottom:6px}
+.k::before{content:"";width:22px;height:11px;border-radius:99px;background:var(--or)}
+h2{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 30px;letter-spacing:-.02em;font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;font-size:22px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:34px;height:34px;border-radius:50%;background:var(--or);color:#1d1409;display:grid;place-items:center;font-size:22px;transition:transform .2s}
+details[open]{background:var(--dark);color:var(--dink);border-color:var(--dark)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 22px 22px;color:inherit;opacity:.85;max-width:60ch}
+.dark{background:var(--dark);color:var(--dink)}
+.dark .k{color:#b3a78f}
+.about{display:grid;grid-template-columns:1fr 1.5fr;gap:44px;align-items:center}
+.about .pic{background:var(--or);border-radius:28px;aspect-ratio:1;display:grid;place-items:center;font-size:150px;font-weight:800;color:#1d1409;transform:rotate(-3deg)}
+.about p{opacity:.88;max-width:62ch}
+.sk{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sk .chip{background:var(--or);color:#1d1409;font-weight:600}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about .pic{max-width:240px;font-size:110px}}
+.tl{border-left:3px solid var(--or);margin-left:8px;padding-left:26px}
+.job{position:relative;margin-bottom:34px}
+.job::before{content:"";position:absolute;left:-36px;top:7px;width:17px;height:17px;border-radius:50%;background:var(--or);border:3px solid var(--bg)}
+.job h3{margin:0;font-size:22px}
+.job .m{color:var(--mut);font-size:15px;margin:2px 0 8px}
+.job p{margin:0;max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pc{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px}
+.pc:nth-child(2n){background:var(--or);color:#1d1409;border-color:var(--or)}
+.pc h3{margin:0 0 8px;font-size:21px}
+.pc p{margin:0;font-size:16px}
+.cert{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.cert::before{content:"✦";color:var(--or)}
+.edu{display:grid;gap:12px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.edu small{color:var(--mut);font-size:15px}
+.end{text-align:center}
+.end h2{font-size:clamp(34px,7vw,68px)}
+.end .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+footer{text-align:center;padding:22px;color:#b3a78f;background:var(--dark);font-size:14px;border-top:1px solid #352b1b}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="bar">
+<a class="logo" href="#top"><i>K</i>Kavya.</a>
+<div class="links"><a href="#top">Home</a><a href="#do">Services</a><a href="#about">About</a><a href="#exp">Experience</a><a href="#work">Projects</a><a href="#edu">Education</a></div>
+<a class="btn sm" href="mailto:kavyaj770@gmail.com">Let’s talk</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-grid">
+<div class="copy">
+<span class="tag"><b></b>Front-End Developer Intern · CSE Student</span>
+<h1>Hi, I’m <span class="or">Kavya J</span></h1>
+<p class="lead">Web development enthusiast from Bengaluru who builds responsive, user-friendly websites and loves both frontend and backend.</p>
+<div class="pills"><span class="chip">React.js</span><span class="chip">Tailwind CSS</span><span class="chip">API Development</span></div>
+<div class="cta"><a class="btn o" href="#work">View portfolio →</a><a class="btn" href="mailto:kavyaj770@gmail.com">Hire me</a></div>
+<div class="stats"><div><b>2</b><span>Internships</span></div><div><b>5</b><span>Projects</span></div><div><b>6</b><span>Certificates</span></div></div>
+</div>
+<div class="art">
+<svg class="badge" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#1d1409"/><defs><path id="c" d="M50 50 m-34 0 a34 34 0 1 1 68 0 a34 34 0 1 1 -68 0"/></defs><text font-size="10" fill="#f4f1e6" font-family="Outfit,sans-serif" font-weight="600" letter-spacing="1.2"><textPath href="#c">CSE STUDENT · DEVELOPER ·</textPath></text><circle cx="50" cy="50" r="13" fill="#f5a00f"/></svg>
+<div class="arch" role="img" aria-label="Kavya monogram"><span>K</span></div>
+<span class="fl a">Frontend</span><span class="fl b">Backend</span>
+</div>
+</div></header>
+
+<div class="mq" aria-hidden="true"><div>
+<span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>React.js</span><span>Tailwind CSS</span><span>Node.js</span><span>API Development</span>
+<span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>React.js</span><span>Tailwind CSS</span><span>Node.js</span><span>API Development</span>
+</div></div>
+
+<section id="do"><div class="wrap">
+<div class="k">What I do</div><h2>How I bring ideas to <span class="or">life</span></h2>
+<details open><summary>Frontend development</summary><p>I build responsive, user-friendly websites with HTML, CSS, JavaScript and Bootstrap, and I’m growing my skills in React.js and Tailwind CSS.</p></details>
+<details><summary>Responsive websites</summary><p>Clean layouts that work on every screen, with a focus on usability, performance and mobile compatibility.</p></details>
+<details><summary>UI/UX design</summary><p>I handle the design side too: layouts, content organization and making sites easy to use.</p></details>
+<details><summary>Backend basics</summary><p>Certified in Node.js web development, with bootcamp training in backend development using JavaScript and Express, plus API development.</p></details>
+<details><summary>Testing and deployment</summary><p>I take sites live: testing, basic SEO and deployment, including collecting and applying client feedback.</p></details>
+</div></section>
+
+<section class="dark" id="about"><div class="wrap about">
+<div class="pic" aria-hidden="true">K</div>
+<div>
+<div class="k">About me</div><h2>Who is <span class="or">Kavya?</span></h2>
+<p>I’m a Computer Science Engineering student at Presidency University, Bangalore, with hands-on experience in front-end web development. I build responsive, user-friendly websites and care about clean UI design, usability and performance.</p>
+<p>My projects have taught me real-world development practices, debugging and deployment. I’m eager to contribute to real projects, learn from experienced developers and grow into a full-stack developer role.</p>
+<div class="sk"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Bootstrap</span><span class="chip">React.js</span><span class="chip">Tailwind CSS</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">API Development</span></div>
+</div></div></section>
+
+<section id="exp"><div class="wrap">
+<div class="k">Experience</div><h2>Where I’ve worked</h2>
+<div class="tl">
+<div class="job"><h3>Frontend Developer Intern</h3><div class="m">Revonextsoft Technologies Pvt. Ltd. · Jan 2026 – Mar 2026 · Bangalore Urban</div><p>Used HTML, CSS, Bootstrap and JavaScript to build responsive, interactive web pages, while learning UI/UX principles and improving the experience across devices.</p></div>
+<div class="job"><h3>Summer Intern</h3><div class="m">Praveen Fibre Tech Mannequins · Jun 2025 – Jan 2026 · Bengaluru</div><p>Designed and deployed a responsive website for a fiber company. I handled UI/UX design, front-end development, content organization, client feedback, testing, basic SEO and live deployment.</p></div>
+</div></div></section>
+
+<section class="dark" id="work"><div class="wrap">
+<div class="k">Projects</div><h2>Things I’ve built</h2>
+<div class="grid">
+<div class="pc"><h3>Music streaming website</h3><p>A front-end music streaming site focused on clean UI and usability.</p></div>
+<div class="pc"><h3>Real-time currency converter</h3><p>A converter that works with live exchange rates.</p></div>
+<div class="pc"><h3>Responsive landing pages</h3><p>Multiple landing pages built to look good on every device.</p></div>
+<div class="pc"><h3>Fiber company website</h3><p>Designed, built and deployed live during my summer internship.</p></div>
+<div class="pc"><h3>Hotstar clone</h3><p>Built with HTML, CSS and Bootstrap during a bootcamp.</p></div>
+</div></div></section>
+
+<section id="edu"><div class="wrap">
+<div class="k">Education and certifications</div><h2>Always learning</h2>
+<div class="edu">
+<div><b>B.Tech, Computer Science Technology<br><span style="font-weight:400">Presidency University, Bangalore</span></b><small>Nov 2022 – Nov 2026</small></div>
+<div><b>PUC<br><span style="font-weight:400">Presidency College, Bangalore</span></b><small>Sep 2020 – Jul 2022</small></div>
+<div><b>RT Nagar Trust High School</b><small>Feb 2006 – May 2020</small></div>
+</div>
+<div style="margin-top:26px">
+<div class="cert">Digital Marketing course completed, certified by IADM</div>
+<div class="cert">Certified by GDSC KIIT for web development in Node.js</div>
+<div class="cert">Web Animation using CSS bootcamp</div>
+<div class="cert">GDSC-certified DevOps for web development</div>
+<div class="cert">Backend web development using JavaScript and Express bootcamp</div>
+<div class="cert">Hotstar clone using HTML, CSS and Bootstrap bootcamp</div>
+</div></div></section>
+
+<section class="dark end" id="contact"><div class="wrap">
+<div class="k">Contact</div><h2>Let’s build something <span class="or">together</span></h2>
+<div class="row"><a class="btn o" href="mailto:kavyaj770@gmail.com">kavyaj770@gmail.com</a><a class="btn sm" href="https://www.linkedin.com/in/kavyaj-62664b257" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></section>
+<footer>© 2026 Kavya J · Bengaluru, India</footer>
+</body>
+</html>
